@@ -62,10 +62,20 @@ huggingface-cli download google-bert/bert-base-uncased \
 
 Place the datasets under `datasets/` before running an experiment.
 
-- **ODinW-13** is used for sequential incremental learning. The data loaders expect each subset under `datasets/odinw13/<dataset-name>/` with its original `train` and `test` annotations. For example, the AerialMaritimeDrone configuration reads from `datasets/odinw13/AerialMaritimeDrone/tiled/`.
+- **ODinW-13** is used for sequential incremental learning. Keep the original directory structure of each subset under `datasets/odinw13/`. For example, the AerialMaritimeDrone configuration reads from `datasets/odinw13/AerialMaritimeDrone/tiled/`.
 - **MS COCO 2017 validation** is used for zero-shot evaluation.
 
 The ODinW-13 benchmark in this repository contains the following task subsets: AerialMaritimeDrone, Aquarium, CottontailRabbits, EgoHands, NorthAmericaMushrooms, Packages, PascalVOC, pistols, pothole, Raccoon, ShellfishOpenImages, thermalDogsAndPeople, and VehiclesOpenImages.
+
+### Prepare ODinW-13 annotations
+
+Some ODinW-13 test sets assign annotation ID `0` to the first ground-truth instance. COCOeval uses `0` to mark an unmatched detection, so even a correct detection of that instance is counted as unmatched. The script assigns the instance an unused positive ID so the match can count toward the evaluation metrics.
+
+Run the script from the repository root to apply this fix, standardize category labels, and merge the evaluation annotations from all 13 subsets.
+
+```bash
+python3 tools/prepare_odinw13_annotations.py
+```
 
 ## Running TADA
 
